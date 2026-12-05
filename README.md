@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/QN-Lime/tiny-checkers-engine/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/QN-Lime/tiny-checkers-engine/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-A 4,096-byte Python checkers engine: fixed-node alpha-beta search with a transposition table, quiescence through forced captures, and late-move reduction. Graded mean Elo 1171 on the official practice trials.
+A 4,096-byte Python checkers engine: fixed-node alpha-beta search with a transposition table, quiescence through forced captures, and late-move reduction. Graded mean Elo 1159 on the official practice trials.
 
 ## Run it
 
