@@ -18,7 +18,7 @@ C=lambda p,t:abs(p)==1 and(t>=28 if p>0 else t<4)
 g=random.Random(7);Z=[g.getrandbits(64)for _ in[0]*161]
 MV=[-KV,-100,0,100,KV];K=range(4)
 B=[0]*32;SD=1;Q=EV=MT=NP=H=ND=0
-TT={};HI=[0]*1024;UD=[]
+TT={};HI=[0]*1024;KI=[0]*128;UD=[]
 class AB(Exception):pass
 DR=[K,(2,3),0,(0,1),K]
 vl=lambda c,t:(100+PM[t])if c==1 else(KV+PK[t])if c==2 else -vl(-c,31-t)
@@ -77,7 +77,7 @@ def search(a,be,dep,ply):
  ms,cap=gen()
  if not ms:return -MA+ply
  if dep<=0 and not cap:return(EV+MT*(24-NP)//96)*SD
- ms.sort(key=lambda m:(m==ttm,HI[m[0]*32+m[1]]),reverse=True)
+ ms.sort(key=lambda m:(m==ttm,KI[ply]==m[0]*32+m[1],HI[m[0]*32+m[1]]),reverse=True)
  a0=a;best=-MA;bm=None
  for i,m in enumerate(ms):
   make(m)
@@ -89,7 +89,7 @@ def search(a,be,dep,ply):
   if v>best:best=v;bm=m
   if v>a:a=v
   if a>=be:
-   if not m[2]:HI[m[0]*32+m[1]]+=dep*dep
+   if not m[2]:HI[m[0]*32+m[1]]+=dep*dep;KI[ply]=m[0]*32+m[1]
    break
  TT[H]=(dep,1+(best>=be)+(best<=a0)*2,best,bm)
  return best
@@ -105,11 +105,14 @@ def choose(l):
  if len(TT)>2e5:TT.clear()
  r=[(s,pmv(s))for s in l];b=l[0];ND=0
  for d in range(1,80):
-  c={}
+  c={};a=-MA
   try:
    for s,m in r:
     make(m)
-    try:c[s]=-search(-MA,MA,d-1,1)
+    try:
+     v=-search(-a-1,-a,d-1,1)
+     if v>a:v=-search(-MA,-a,d-1,1)
+     c[s]=v;a=max(a,v)
     finally:unmake()
   except AB:break
   b=max(c,key=c.get);r.sort(key=lambda x:-c[x[0]])
